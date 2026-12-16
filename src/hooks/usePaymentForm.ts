@@ -81,5 +81,11 @@ export function usePaymentForm(initial: PaymentFormValues = EMPTY_FORM) {
     setTouched({});
   }, []);
 
-  return { values, errors, isValid, cardType, setField, markTouched, visibleError, touchAll, reset };
+  /** Replaces all values at once (used by the demo examples). */
+  const fill = useCallback((next: PaymentFormValues) => {
+    setValues({ ...next, cardNumber: formatCardNumber(next.cardNumber), expiry: formatExpiry(next.expiry) });
+    setTouched({});
+  }, []);
+
+  return { values, errors, isValid, cardType, setField, markTouched, visibleError, touchAll, reset, fill };
 }

@@ -28,6 +28,7 @@ interface PaymentState {
   selectTransaction: (id: string | null) => void;
   setSimulationMode: (mode: SimulationMode) => void;
   clearHistory: () => void;
+  addSampleTransactions: (samples: Transaction[]) => void;
 }
 
 const statusFromResult = (result: PaymentResult): Exclude<PaymentStatus, "idle" | "processing"> => {
@@ -111,6 +112,8 @@ export const usePaymentStore = create<PaymentState>()(
       setSimulationMode: (mode) => set({ simulationMode: mode }),
 
       clearHistory: () => set({ transactions: [], selectedTransactionId: null }),
+
+      addSampleTransactions: (samples) => set({ transactions: [...get().transactions, ...samples] }),
     }),
     {
       name: "payment-gateway:history",

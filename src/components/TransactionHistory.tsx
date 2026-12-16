@@ -1,4 +1,5 @@
 import { usePaymentStore } from "../store/paymentStore";
+import { buildSampleTransactions } from "../utils/demoData";
 import { formatDateTime, formatMoney, shortId } from "../utils/format";
 import { StatusTag } from "./StatusTag";
 
@@ -7,6 +8,7 @@ export function TransactionHistory() {
   const transactions = usePaymentStore((s) => s.transactions);
   const selectTransaction = usePaymentStore((s) => s.selectTransaction);
   const clearHistory = usePaymentStore((s) => s.clearHistory);
+  const addSamples = usePaymentStore((s) => s.addSampleTransactions);
   const busy = usePaymentStore((s) => s.status === "processing");
 
   const handleClear = () => {
@@ -23,7 +25,12 @@ export function TransactionHistory() {
       </div>
 
       {transactions.length === 0 ? (
-        <p className="history__empty">No transactions yet. Completed payments will appear here.</p>
+        <div className="history__empty">
+          <p>No transactions yet. Completed payments will appear here.</p>
+          <button type="button" className="btn btn--quiet history__sample" onClick={() => addSamples(buildSampleTransactions())}>
+            Load sample transactions
+          </button>
+        </div>
       ) : (
         <ul className="history__list">
           {transactions.map((t) => (

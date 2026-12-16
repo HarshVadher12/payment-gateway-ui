@@ -18,7 +18,9 @@ Use any of these test card numbers, any future expiry date and any CVV of the ri
 | Mastercard | 5555 5555 5555 4444 | 3 digits |
 | Amex | 3782 822463 10005 | 4 digits |
 
-By default the gateway picks the outcome at random (about 60% success, 25% failed, 15% timeout). To see a specific outcome without retrying many times, use the **Gateway simulation (test mode)** dropdown under the form: *Always succeed*, *Always fail*, *Always time out* or *Network error*.
+**Fastest way:** use the **Try an example** buttons at the top of the form. Each one fills in a test card and picks the gateway outcome (successful payment, declined payment, timeout or network error); then press Pay. In an empty history panel, **Load sample transactions** adds three example entries so you can explore history and the details view straight away.
+
+By default the gateway picks the outcome at random (about 60% success, 25% failed, 15% timeout). To force an outcome for your own typed details, use the **Gateway simulation (test mode)** dropdown under the form: *Always succeed*, *Always fail*, *Always time out* or *Network error*.
 
 ## Features
 
@@ -81,6 +83,7 @@ src/
 │   ├── StatusTag.tsx
 │   ├── TransactionHistory.tsx
 │   ├── TransactionDetails.tsx
+│   ├── DemoExamples.tsx      one-click example payments
 │   └── SimulationControl.tsx test-mode outcome selector
 ├── hooks/
 │   ├── usePaymentForm.ts     field values, formatting, validation, touched state
@@ -97,6 +100,7 @@ src/
     ├── card.ts               detection, formatting, Luhn, masking
     ├── validation.ts         one validator per field
     ├── format.ts             money and date formatting
+    ├── demoData.ts           example payments and sample history (test cards only)
     └── statusCopy.ts         user-facing messages for each result
 ```
 
@@ -125,7 +129,7 @@ Requires Node.js 18 or newer.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 34 unit tests
+npm test           # 36 unit tests
 npm run build      # type-check and production build into dist/
 ```
 
@@ -152,9 +156,9 @@ The app is frontend-only (the gateway is simulated in the browser), so it deploy
 |---|---|---|
 | ![Timeout](docs/screenshots/05-timeout.png) | ![Validation](docs/screenshots/06-validation.png) | ![Details](docs/screenshots/07-details.png) |
 
-| Mobile (375px) form | Mobile success |
-|---|---|
-| ![Mobile form](docs/screenshots/08-mobile-form.png) | ![Mobile success](docs/screenshots/09-mobile-success.png) |
+| Mobile (375px) form | Mobile success | Example buttons on mobile |
+|---|---|---|
+| ![Mobile form](docs/screenshots/08-mobile-form.png) | ![Mobile success](docs/screenshots/09-mobile-success.png) | ![Examples](docs/screenshots/11-demo-mobile.png) |
 
 ## Status
 

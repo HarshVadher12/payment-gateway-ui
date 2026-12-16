@@ -1,6 +1,9 @@
 import { useEffect, useRef, type FormEvent } from "react";
 import type { PaymentFormValues } from "../types";
 import { usePaymentForm } from "../hooks/usePaymentForm";
+import { usePaymentStore } from "../store/paymentStore";
+import type { DemoExample } from "../utils/demoData";
+import { DemoExamples } from "./DemoExamples";
 import { cvvLength } from "../utils/card";
 import { formatMoney } from "../utils/format";
 import { AmountInput } from "./AmountInput";
@@ -20,10 +23,19 @@ export function PaymentForm({ onSubmit, busy = false, autoFocus = false }: Payme
   const form = usePaymentForm();
   const { values, cardType, isValid } = form;
   const firstFieldRef = useRef<HTMLInputElement>(null);
+  const payButtonRef = useRef<HTMLButtonElement>(null);
+  const setSimulationMode = usePaymentStore((s) => s.setSimulationMode);
 
   useEffect(() => {
     if (autoFocus) firstFieldRef.current?.focus();
   }, [autoFocus]);
+
+  /** Fill the form with an example, pick its outcome, and move focus to Pay. */
+  const handleExample = (example: DemoExample) => {
+    form.fill(example.values);
+    setSimulationMode(example.mode);
+    requestAnimationFrame(() => payButtonRef.current?.focus());
+  };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -42,6 +54,7 @@ export function PaymentForm({ onSubmit, busy = false, autoFocus = false }: Payme
 
   return (
     <form className="payment-form" onSubmit={handleSubmit} noValidate aria-label="Card payment">
+      <DemoExamples onPick={handleExample} disabled={busy} />
       <CardPreview cardNumber={values.cardNumber} holderName={values.holderName} expiry={values.expiry} cardType={cardType} />
 
       <div className="payment-form__fields">
@@ -110,6 +123,7 @@ export function PaymentForm({ onSubmit, busy = false, autoFocus = false }: Payme
         />
 
         <button
+          ref={payButtonRef}
           type="submit"
           className="btn btn--pay"
           disabled={!isValid || busy}
