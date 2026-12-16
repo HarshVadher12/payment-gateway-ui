@@ -108,6 +108,8 @@ No business logic sits in JSX: validation, formatting, the payment flow and the 
 
 ### Payment flow
 
+The diagram below is written in [Mermaid](https://mermaid.js.org/) and is drawn automatically by GitHub.
+
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
