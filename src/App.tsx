@@ -1,6 +1,9 @@
-import { PaymentForm } from "./components/PaymentForm";
+import { PaymentPanel } from "./components/PaymentPanel";
+import { useOnlineStatus } from "./hooks/useOnlineStatus";
 
 export default function App() {
+  const online = useOnlineStatus();
+
   return (
     <>
       <header className="topbar">
@@ -13,15 +16,15 @@ export default function App() {
           </span>
           <h1>Checkout</h1>
         </div>
+        <span className="test-pill">Test mode: no real money</span>
       </header>
+      {!online && (
+        <p className="offline" role="alert">
+          You're offline. Payments can't be sent until your connection is back.
+        </p>
+      )}
       <main className="layout">
-        <section className="panel" aria-labelledby="pay-title">
-          <h2 id="pay-title" className="panel__title">
-            Pay by card
-          </h2>
-          <p className="panel__subtitle">Visa, Mastercard and Amex accepted.</p>
-          <PaymentForm onSubmit={(values) => console.info("submit", values.amount)} />
-        </section>
+        <PaymentPanel />
       </main>
     </>
   );
