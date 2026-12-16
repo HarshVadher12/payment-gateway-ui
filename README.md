@@ -1,8 +1,14 @@
 # Payment Gateway UI (React + TypeScript)
 
+
+To highlight the sentence i have used **highlighter**
+
+--- Author : **Harsh Vadher**
+
+
 A card payment checkout built in React with a **simulated payment gateway**. No third-party payment SDK is used. It covers the full payment lifecycle: real-time validation, a live card preview, processing, success, failure, a 6-second timeout, retries with the same transaction ID, and a transaction history saved in the browser.
 
-**Live app:** https://YOUR-DEPLOYED-URL
+--- Live app: https://github.com/HarshVadher12/payment-gateway-ui
 
 ![Payment form](docs/screenshots/01-form.png)
 
