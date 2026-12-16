@@ -1,4 +1,6 @@
 import { PaymentPanel } from "./components/PaymentPanel";
+import { TransactionDetails } from "./components/TransactionDetails";
+import { TransactionHistory } from "./components/TransactionHistory";
 import { useOnlineStatus } from "./hooks/useOnlineStatus";
 
 export default function App() {
@@ -25,7 +27,9 @@ export default function App() {
       )}
       <main className="layout">
         <PaymentPanel />
+        <TransactionHistory />
       </main>
+      <TransactionDetails />
     </>
   );
 }
